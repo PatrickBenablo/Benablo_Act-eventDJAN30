@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTube Player</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        /* ===== PARALLAX HERO ===== */
+        
+        .hero {
+            height: 300px;
+            background-image: url('https://picsum.photos/1200/800');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        /* ===== MAIN LAYOUT ===== */
+        
+        .container {
+            display: flex;
+            padding: 20px;
+        }
+        /* ===== VIDEO AREA ===== */
+        
+        .main {
+            flex: 3;
+        }
+        
+        video {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+        }
+        
+        .info {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        /* ===== EVENT LOG ===== */
+        
+        .events {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            height: 120px;
+            overflow-y: auto;
+            font-size: 14px;
+            background: #f9f9f9;
+        }
+        
+        .events p {
+            color: green;
+            margin: 5px 0;
+        }
+        /* ===== SIDEBAR ===== */
+        
+        .sidebar {
+            flex: 1;
+            padding: 10px;
+            border-left: 1px solid #ccc;
+            display: none;
+        }
+        
+        .sidebar button {
+            margin-bottom: 10px;
+        }
+        
+        .toggle-btn {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO / BANNER -->
+    <div class="hero">MyTube Player</div>
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <!-- MAIN VIDEO SECTION -->
+        <div class="main">
+            <button class="toggle-btn" onclick="toggleSidebar()">Toggle Sidebar</button>
+
+            <video id="video" controls>
+            <source src="Videos/snaptik_7600379612891204884_v3.mp4" type="video/mp4">
+        </video>
+
+            <div class="info" id="status">Status: Paused</div>
+            <div class="info" id="volume">Volume: 100%</div>
+
+            <div class="events" id="eventLog"></div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar" id="sidebar">
+            <h3>Suggested Videos</h3>
+            <p>Video 1</p>
+            <video id="video" controls>
+            <source src="Videos/snaptik_7600379612891204884_v3.mp4" type="video/mp4">
+        </video>
+            <p>Video 2</p>
+            <video id="video" controls>
+            <source src="Videos/snaptik_7546927618751253767_v3.mp4" type="video/mp4">
+        </video>
+            <p>Video 3</p>
+            <video id="video" controls>
+            <source src="Videos/snaptik_7600980194479901959_v3.mp4" type="video/mp4">
+        </video>
+        </div>
+
+    </div>
+
+    <script>
+        const video = document.getElementById("video");
+        const statusText = document.getElementById("status");
+        const volumeText = document.getElementById("volume");
+        const eventLog = document.getElementById("eventLog");
+        const sidebar = document.getElementById("sidebar");
+
+        function logEvent(message) {
+            const p = document.createElement("p");
+            p.textContent = message;
+            eventLog.appendChild(p);
+            eventLog.scrollTop = eventLog.scrollHeight;
+        }
+
+        video.addEventListener("play", () => {
+            statusText.textContent = "Status: Playing";
+            logEvent("PLAY event fired");
+        });
+
+        video.addEventListener("pause", () => {
+            statusText.textContent = "Status: Paused";
+            logEvent("PAUSE event fired");
+        });
+
+        video.addEventListener("ended", () => {
+            statusText.textContent = "Status: Ended";
+            logEvent("ENDED event fired");
+        });
+
+        video.addEventListener("volumechange", () => {
+            const vol = Math.round(video.volume * 100);
+            volumeText.textContent = "Volume: " + vol + "%";
+            logEvent("VOLUME CHANGE event fired: " + vol + "%");
+        });
+
+        function toggleSidebar() {
+            sidebar.style.display = sidebar.style.display === "none" ? "block" : "none";
+        }
+    </script>
+
+</body>
+
+</html>
